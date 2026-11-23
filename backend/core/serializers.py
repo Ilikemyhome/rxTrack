@@ -1,7 +1,7 @@
 from datetime import date, timedelta
 from rest_framework import serializers
 from .models import Prescription, OTMAlert, Patient
-from django.contrib.auth.models import User
+
 
 
 # OTM ALERT SERIALIZER
@@ -125,18 +125,16 @@ class PrescriptionSerializer(serializers.ModelSerializer):
             if days_ready >= 10:
                 return "red"
             return "green"
-        
+
         if obj.insurance_remark:
             return "yellow"
 
         if obj.status == "Expired":
             return "gray"
         return "blue"
-    
 
 
 # PATIENT SERIALIZER
-
 class PatientSerializer(serializers.ModelSerializer):
     class Meta:
         model = Patient
@@ -150,9 +148,7 @@ class PatientSerializer(serializers.ModelSerializer):
         ]
 
 
-
 # PATIENT DASHBOARD SERIALIZER
-
 class PatientDashboardSerializer(serializers.ModelSerializer):
     prescriptions = PrescriptionSerializer(many=True, read_only=True)
     patient_alerts = OTMAlertSerializer(many=True, read_only=True)
@@ -168,6 +164,8 @@ class PatientDashboardSerializer(serializers.ModelSerializer):
             "prescriptions",
             "patient_alerts",
         ]
+
+
 class SignupSerializer(serializers.Serializer):
     first_name = serializers.CharField(required=True)
     last_name = serializers.CharField(required=True)
@@ -175,6 +173,7 @@ class SignupSerializer(serializers.Serializer):
     phone = serializers.CharField(required=True)
     email = serializers.EmailField(required=True)
     password = serializers.CharField(write_only=True, required=True)
+
 
 class LoginSerializer(serializers.Serializer):
     email = serializers.EmailField(required=True)
