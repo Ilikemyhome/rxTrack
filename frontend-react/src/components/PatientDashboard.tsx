@@ -26,6 +26,8 @@ interface Prescription {
   theme_color: string;
   action_type: string | null;
   patient_message: string | null;
+  refills_left: number;
+  expiration_date: string | null;
 }
 
 interface Patient {
@@ -47,6 +49,7 @@ const PatientDashboard = () => {
   const [activeTab, setActiveTab] = React.useState('home');
   const [patient, setPatient] = React.useState<Patient | null>(null);
   const [prescriptions, setPrescriptions] = React.useState<Prescription[]>([]);
+  const [searchTerm, setSearchTerm] =  React.useState("");
   const [alerts, setAlerts] = React.useState<OTMAlert[]>([]);
   const [loading, setLoading] = React.useState(true);
   const navigate = useNavigate();
@@ -241,15 +244,28 @@ const PatientDashboard = () => {
             <div className="header">
               <h2>All Prescriptions</h2>
             </div>
-
-              <div className="prescription-list">
-                {prescriptions.map((rx) => (
+            <input
+              className="prescription-search"
+              type="text"
+              placeholder="Search by medication or Rx number..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            <div className='prescription-list'>
+              {prescriptions
+                .filter((rx) =>
+                  rx.drug_name
+                    .toLowerCase()
+                    .includes(searchTerm.toLowerCase()) ||
+                    rx.rx_number.includes(searchTerm)
+                )
+                .map((rx) => (
                   <PrescriptionCard
                     key={rx.id}
                     prescription={rx}
                   />
-                ))}
-              </div>
+              ))}
+            </div>
             </section>
           )}
 
@@ -363,8 +379,12 @@ const PatientDashboard = () => {
           </button>
         </nav>
       {showSettings && (
-        <div className="settings-overlay">
-          <div className="settings-modal">
+        <div className="settings-overlay"
+        onClick={() => setShowSettings(false)}
+        >
+          <div className="settings-modal"
+          onClick={(e) => e.stopPropagation()}
+          >
 
             <h3>Settings</h3>
 
@@ -392,10 +412,12 @@ const PatientDashboard = () => {
 
 const PrescriptionCard: React.FC<{ prescription: Prescription }> = ({ prescription }) => {
   const colorClass = `pill-pill--${prescription.theme_color || "blue"}`;
-  const [showDetails, setShowDetails] = React.useState(false);
+  const [showPatientMessage, setShowPatientMessage] = React.useState(false);
   const [aiExplanation, setAiExplanation] = React.useState("");
   const [loadingExplanation, setLoadingExplanation] = React.useState(false);
-  const [ showExplanation, setShowExplanation] = React.useState(false);
+  const [showExplanation, setShowExplanation] = React.useState(false);
+  const [showDetails, setShowDetails] = React.useState(false);
+  const [refillRequested, setRefillRequested] = React.useState(false);
 
   const handleExplanation = async () => {
   try {
@@ -430,7 +452,11 @@ const PrescriptionCard: React.FC<{ prescription: Prescription }> = ({ prescripti
 };
 
   return (
-    <div className="prescription-card">
+    <div className="prescription-card" 
+    onClick={(e) => {
+    e.stopPropagation();
+    setShowDetails(true);
+    }}>
       <div className="prescription-card-header">
         <div>
           <h3>{prescription.drug_name}</h3>
@@ -462,7 +488,11 @@ const PrescriptionCard: React.FC<{ prescription: Prescription }> = ({ prescripti
         )}
 
         {prescription.action_type === "CHAT_EXPLANATION" && (
-          <button className="primary-button" onClick={handleExplanation}>
+          <button className="primary-button" onClick={(e) => {
+            e.stopPropagation();
+            handleExplanation();
+          }}
+          >
             {loadingExplanation ? "Thinking..." : "Why can't I refill yet?"}
           </button>
         )}
@@ -478,14 +508,96 @@ const PrescriptionCard: React.FC<{ prescription: Prescription }> = ({ prescripti
 
       {prescription.patient_message && (
         <div className="rts-details">
-          <button className="details-toggle" onClick={() => setShowDetails(!showDetails)}>
-            {showDetails ? "Hide Message" : "Why?"}
+          <button className="details-toggle" onClick={(e) =>{
+            e.stopPropagation();
+            setShowPatientMessage(!showPatientMessage)
+          }}>
+            {showPatientMessage ? "Hide Message" : "Why?"}
           </button>
-          {showDetails && (
+          {showPatientMessage && (
             <div className="meta-text">
               <p>{prescription.patient_message}</p>
             </div>
           )}
+        </div>
+      )}
+
+      {showDetails && (
+        <div className="settings-overlay"
+        onClick={(e) => {         
+          e.stopPropagation();
+          setShowDetails(false);          
+          
+        }}
+        >
+          <div className="settings-modal"
+          onClick={(e) => e.stopPropagation()}
+          >
+
+            <h2>{prescription.drug_name}</h2>
+
+            <p>
+              <strong>Status: </strong>
+              {prescription.status}
+            </p>
+
+            <p>
+              <strong>Refills Left: </strong>
+              {prescription.refills_left}
+            </p>
+
+            <p>
+              <strong>Expiration: </strong>
+              {prescription.expiration_date}
+            </p>
+
+            <p>
+              <strong>Insurance: </strong>
+              {prescription.insurance_status || "No insurance issues reported"}
+            </p>
+            
+            {prescription.status === "Expired" ? (
+              <p className="expired-warning">
+                ⚠️ This prescription has expired and can no longer be refilled.
+                Please contact your prescriber for a new prescription.
+              </p>
+            ) : prescription.refills_left > 0 ? (
+              <>
+                <button
+                  className="secondary-button"
+                  onClick={() => setRefillRequested(true)}
+                  disabled={refillRequested}
+                >
+                  {refillRequested
+                    ? "Request Submitted"
+                    : "Request Refill"}
+                </button>
+
+                {refillRequested && (
+                  <p className="success-message">
+                    Refill request submitted.
+                    Your pharmacy will review your request.
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="meta-text">
+                No refills remaining. Contact your prescriber.
+              </p>
+            )}
+
+            <button
+              className="primary-button"
+              onClick={(e) => {
+                console.log("CLOSING")
+                e.stopPropagation();
+                setShowDetails(false)
+              }}
+            >
+              Close
+            </button>
+
+          </div>
         </div>
       )}
 
@@ -499,7 +611,10 @@ const PrescriptionCard: React.FC<{ prescription: Prescription }> = ({ prescripti
 
             <button
               className="primary-button"
-              onClick={() => setShowExplanation(false)}
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowExplanation(false);
+              }}
             >
               Close
             </button>
