@@ -2,6 +2,7 @@ from datetime import date, timedelta
 from rest_framework import serializers
 from .models import Prescription, OTMAlert, Patient
 from django.contrib.auth.models import User
+from django.db.models import Q
 
 
 # OTM ALERT SERIALIZER
@@ -156,7 +157,9 @@ class PatientSerializer(serializers.ModelSerializer):
 
 class PatientDashboardSerializer(serializers.ModelSerializer):
     prescriptions = PrescriptionSerializer(many=True, read_only=True)
-    patient_alerts = OTMAlertSerializer(many=True, read_only=True)
+    patient_alerts = serializers.SerializerMethodField()
+
+    
 
     class Meta:
         model = Patient
@@ -169,6 +172,14 @@ class PatientDashboardSerializer(serializers.ModelSerializer):
             "prescriptions",
             "patient_alerts",
         ]
+    def get_patient_alerts(self, obj):
+        alerts = OTMAlert.objects.filter(
+            Q(patient=obj) |
+            Q(prescription__patient=obj)
+        ).distinct()
+
+        return OTMAlertSerializer(alerts, many=True).data
+    
 class SignupSerializer(serializers.Serializer):
     first_name = serializers.CharField(required=True)
     last_name = serializers.CharField(required=True)

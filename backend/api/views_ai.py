@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from core.models import Patient, Prescription, OTMAlert
+from django.db.models import Q
 
 load_dotenv()
 
@@ -80,7 +81,18 @@ def chat_with_remy(request):
     message = request.data.get("message")
     patient_id = request.data.get("patient_id")
     patient = Patient.objects.get(id=patient_id)
+    alerts = OTMAlert.objects.filter(
+        Q(patient=patient) |
+        Q(prescription__patient=patient)
+    ).distinct()
 
+    alert_context = ""
+
+    for alert in alerts:
+        alert_context += f"""
+        Alert Type: {alert.alert_type}
+        Resolved: {alert.is_resolved}
+        """
 
     prescriptions = Prescription.objects.filter(patient=patient)
     print(prescriptions)
@@ -111,17 +123,23 @@ def chat_with_remy(request):
 
         Current Patient: {patient.first_name} {patient.last_name}
         Current Prescriptions: {prescription_context}
+        Current OTM Alerts: {alert_context}
 
 
         Help users understand prescriptions,
         insurance issues, refills, and pharmacy terms.
 
-        If the user asks about their medications,
-        prescriptions, refill status, delays,
-        insurance issues, expired prescriptions,
-        or prescriptions that are ready for pickup,
-        use the Current Prescriptions information
+        If the user asks about alerts,
+        vaccines,
+        high cost follow-up alerts,
+        or overdue refills,
+        use the Current OTM Alerts information
         provided above.
+
+        If active OTM alerts exist,
+        you may explain what those alerts mean
+        and why they appear on the patient's profile.
+
 
         If information about a prescription exists,
         prioritize that information over general

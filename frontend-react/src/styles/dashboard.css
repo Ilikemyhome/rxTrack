@@ -124,10 +124,8 @@ body {
 }
 
 .prescription-card:hover {
-  transition:
-  transform 0.2s ease,
-  box-shadow 0.2s ease;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
 }
 
 .prescription-card-header {
@@ -258,20 +256,72 @@ body {
     background: #e5e7eb;
 }
 
-.alert-list {
-    list-style: none;
-    padding: 0;
+/* ======================
+   ALERTS
+====================== */
+
+.alert-summary {
+    margin-top: 16px;
+    margin-bottom: 20px;
+}
+
+.alert-count {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+}
+
+.alerts {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.alert-card {
+    background: white;
+    border-radius: 16px;
+    padding: 14px 18px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.alert-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+.alert-header {
     margin: 0;
 }
 
-.alert-item {
-    background: #fff;
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-    border: 1px solid #e5e7eb;
-    font-size: 14px;
+.alert-header h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
 }
+
+.alert-subtitle {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.alert-vaccine {
+    border-left: 5px solid #3b82f6;
+}
+
+.alert-refill {
+    border-left: 5px solid #f59e0b;
+}
+
+.alert-cost {
+    border-left: 5px solid #ef4444;
+}
+
 
 .empty-text {
     font-size: 14px;
@@ -290,11 +340,11 @@ body {
 }
 
 /* Section titles (mobile style) */
-.section h3 {
+.section > h3 {
     font-size: 16px;
     font-weight: 600;
-    margin-bottom: 12px;
-    margin-top: 20px;
+    margin-bottom: 25px;
+    margin-top: 4px;
 }
 
 /* Mobile stacked prescription list */
@@ -304,14 +354,6 @@ body {
     gap: 12px;
 }
 
-/* Mobile alert cards */
-.alert-card {
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 12px;
-    border: 1px solid #e5e7eb;
-}
 
 /* Bottom navigation bar */
 .bottom-nav {
@@ -370,6 +412,9 @@ body {
   border: 1px solid #ffeeba;
   font-weight: 500;
 }
+
+
+
 
 @media (min-width: 769px) {
     .desktop-nav {
@@ -440,6 +485,17 @@ body {
     margin-top: 6px;
 }
 
+.bottom-nav .nav-icon.active {
+    background-color: var(--color-bg-soft);
+    border-radius: 8px;
+    filter: invert(0);
+}
+
+.nav-link.active {
+    color: var(--color-accent);
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-accent);
+}
 
 /* ----------------------------- */
 /* RESPONSIVE OVERRIDES          */
@@ -518,7 +574,7 @@ body {
         width: 26px;
         height: 26px;
     }
-
+/* 
     .bottom-nav .nav-icon.active {
         background-color: var(--color-bg-soft);
         border-radius: 8px;
@@ -529,6 +585,6 @@ body {
         color: var(--color-accent);
         font-weight: 600;
         border-bottom: 2px solid var(--color-accent);
-    }
+    } */
 
 }

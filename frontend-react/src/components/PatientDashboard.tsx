@@ -51,6 +51,7 @@ const PatientDashboard = () => {
   const [prescriptions, setPrescriptions] = React.useState<Prescription[]>([]);
   const [searchTerm, setSearchTerm] =  React.useState("");
   const [alerts, setAlerts] = React.useState<OTMAlert[]>([]);
+  const [selectedAlert, setSelectedAlert] = React.useState<OTMAlert | null>(null);
   const [loading, setLoading] = React.useState(true);
   const navigate = useNavigate();
   const [showSettings, setShowSettings] = React.useState(false);
@@ -128,6 +129,24 @@ const PatientDashboard = () => {
 
       navigate("/");
   };
+  const getAlertDescription = (
+    alertType: string
+  ) => {
+    switch (alertType) {
+      case "Covid Vaccine Due":
+        return "Our records indicate that a COVID vaccination may be due.";
+
+      case "Refill Overdue":
+        return "One of your prescriptions may be overdue for refill.";
+
+      case "High Cost Follow-Up":
+        return "One of your medications may have a high out-of-pocket cost.";
+
+      default:
+        return "Please contact your pharmacy for more information.";
+    }
+  };
+
   if (loading) {
     return <DashboardSkeleton />;
   }
@@ -190,7 +209,7 @@ const PatientDashboard = () => {
         <div className="nav-right">
           <button className={`nav-link ${activeTab === 'home'  ? 'active' : ''}`} onClick={() => setActiveTab('home')}>Home</button>
           <button className={`nav-link ${activeTab === 'prescriptions' ? 'active' : ''}`} onClick={() => setActiveTab('prescriptions')}>Prescriptions</button>
-          <button className={`nav-link ${activeTab === 'notifications' ? 'active' : ''}`} onClick={() => setActiveTab('notifications')}>Notifications</button>
+          <button className={`nav-link ${activeTab === 'notifications' ? 'active' : ''}`} onClick={() => setActiveTab('notifications')}>Alerts</button>
           <button className={`nav-link ${activeTab === 'chat' ? 'active' : ''}`} onClick={() => setActiveTab('chat')}>Chat</button>
           <button className="nav-link" onClick={() => setShowSettings(true)}>Settings</button>
         </div>
@@ -216,7 +235,7 @@ const PatientDashboard = () => {
               </div>
             </section>
 
-            <section className="section">
+              <section className="section">
               <h3>Upcoming Alerts</h3>
 
               {alerts.length === 0 ? (
@@ -229,13 +248,21 @@ const PatientDashboard = () => {
                     <div
                       key={alert.id}
                       className="alert-card"
+                      onClick={() => setSelectedAlert(alert)}
                     >
-                      {alert.alert_type}
+                      <div className="alert-header">
+                        <h3>{alert.alert_type}</h3>
+                      </div>
+
+                      <p className="alert-subtitle">
+                        Tap to learn more
+                      </p>
                     </div>
                   ))}
                 </div>
               )}
             </section>
+
           </>
         )}
 
@@ -244,6 +271,7 @@ const PatientDashboard = () => {
             <div className="header">
               <h2>All Prescriptions</h2>
             </div>
+            
             <input
               className="prescription-search"
               type="text"
@@ -271,10 +299,18 @@ const PatientDashboard = () => {
 
           {activeTab === 'notifications' && (
             <section className="section">
-            <div className="header">
-              <h2>Alerts</h2>
-            </div>
+              <div className="header">
+                <h2>Alerts</h2>
 
+              </div>
+              <div className="alert-summary">
+              <p className="alert-count">              
+                {alerts.length} Active Alert{alerts.length !== 1 ? "s" : ""}                
+              </p>
+              <p>Review important prescription,
+                refill, insurance, and vaccine updates.                
+              </p>
+              </div>
               {alerts.length === 0 ? (
                 <p className="empty-text">
                   No active alerts.
@@ -285,8 +321,14 @@ const PatientDashboard = () => {
                     <div
                       key={alert.id}
                       className="alert-card"
+                      onClick={() => setSelectedAlert(alert)}
                     >
-                      {alert.alert_type}
+                      <div className="alert-header">
+                        <h3>{alert.alert_type}</h3>
+                      </div>
+                      <p className="alert-subtitle">
+                        Tap to learn more
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -378,6 +420,8 @@ const PatientDashboard = () => {
             <img src={settingsIcon} alt="settings" />
           </button>
         </nav>
+
+
       {showSettings && (
         <div className="settings-overlay"
         onClick={() => setShowSettings(false)}
@@ -398,6 +442,32 @@ const PatientDashboard = () => {
             <button
               className="primary-button"
               onClick={() => setShowSettings(false)}
+            >
+              Close
+            </button>
+
+          </div>
+        </div>
+        
+      )}
+      {selectedAlert && (
+        <div
+          className="settings-overlay"
+          onClick={() => setSelectedAlert(null)}
+        >
+          <div
+            className="settings-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3>{selectedAlert.alert_type}</h3>
+
+            <p>
+              {getAlertDescription(selectedAlert.alert_type)}
+            </p>
+
+            <button
+              className="primary-button"
+              onClick={() => setSelectedAlert(null)}
             >
               Close
             </button>
@@ -449,6 +519,7 @@ const PrescriptionCard: React.FC<{ prescription: Prescription }> = ({ prescripti
   } finally {
     setLoadingExplanation(false);
   }
+  
 };
 
   return (

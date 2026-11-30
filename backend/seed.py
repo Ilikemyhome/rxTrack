@@ -235,7 +235,7 @@ def run():
     )
 
     OTMAlert.objects.create(
-        prescription=rx9,
+        prescription=rx10,
         alert_type="Refill Overdue",
         is_resolved=False
     )
