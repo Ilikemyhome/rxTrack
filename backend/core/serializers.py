@@ -45,6 +45,7 @@ class PrescriptionSerializer(serializers.ModelSerializer):
             "action_type",
             "theme_color",
             "patient_message",
+            "expiration_date",
         ]
     
     def get_insurance_status(self, obj):

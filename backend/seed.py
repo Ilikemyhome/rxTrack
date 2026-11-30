@@ -39,7 +39,7 @@ def run():
         is_high_cost=False,
         insurance_remark="",
         is_controlled = True,        
-        
+        expiration_date=date.today() + timedelta(days=120),
     )
 
     rx2 = Prescription.objects.create(
@@ -56,6 +56,7 @@ def run():
         is_high_cost=False,
         insurance_remark="",
         is_controlled = True,
+        expiration_date=date.today() + timedelta(days=120),
     )
 
     
@@ -81,6 +82,7 @@ def run():
         insurance_remark="REJECT MR: PRODUCT NOT IN FORMULARY",
         last_filled_date=None,      # NEW prescription stuck in insurance
         is_high_cost=True,
+        expiration_date=date.today() + timedelta(days=365),
     )
 
     rx4 = Prescription.objects.create(
@@ -95,6 +97,7 @@ def run():
         insurance_remark="REJECT 9G: QUANTITY EXCEEDS MAXIMUM ALLOWED",
         last_filled_date=None,      # NEW prescription stuck in insurance
         is_high_cost=False,
+        expiration_date=date.today() + timedelta(days=365),
     )
 
     
@@ -122,6 +125,7 @@ def run():
         last_filled_date=None,      # Never filled
         is_high_cost=False,
         is_controlled = True,
+        expiration_date=date.today() + timedelta(days=120),
     )
 
     # SCENARIO 4: One ready, one refill too soon, one in progress
@@ -130,7 +134,7 @@ def run():
         last_name="Arenas",
         date_of_birth=date(2005, 12, 8),
         phone_number="555-123-4567",
-        email="ingrid.arenas@example.com"
+        email="ingrid.arenas@example.com",
     )
 
     rx6 = Prescription.objects.create(
@@ -145,7 +149,9 @@ def run():
         insurance_remark="",
         last_filled_date=date.today() - timedelta(days=30),
         is_high_cost=False,
-        ready_date=date.today() - timedelta(days=10)
+        ready_date=date.today() - timedelta(days=10),
+        expiration_date=date.today() + timedelta(days=365),
+
     )
     rx7 = Prescription.objects.create(
         patient=patient4,
@@ -161,6 +167,7 @@ def run():
         is_high_cost=False,
         is_controlled = True,
         earliest_refill_date=date.today() + timedelta(days=14),
+        expiration_date=date.today() + timedelta(days=120),
     )
 
     rx8 = Prescription.objects.create(
@@ -176,7 +183,7 @@ def run():
         insurance_remark="REJECT 79: REFILL TOO SOON",
         last_filled_date=date.today() - timedelta(days=10),
         earliest_refill_date=date.today() + timedelta(days=35),
-        
+        expiration_date=date.today() + timedelta(days=365),
         is_high_cost=False,
     )
 
@@ -190,8 +197,8 @@ def run():
         rx_number="698881",
         status="Expired",
         expiration_date=date.today() - timedelta(days=30),
-        is_high_cost=False
-
+        is_high_cost=False,
+        
     )
 
 
@@ -213,10 +220,11 @@ def run():
         quantity=90,
         refills_left=3,
         rx_number="698877",
-        status="Delayed",
+        status="Refill Overdue",
         insurance_remark="",
         last_filled_date=date.today() - timedelta(days=90),
         is_high_cost=False,
+        expiration_date=date.today() + timedelta(days=365)
     )
     # Alerts
   
