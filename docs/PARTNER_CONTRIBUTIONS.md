@@ -5,11 +5,10 @@
 
 ## 1. Team Members
 
-| Team Member     | GitHub Username | Primary Responsibility                  |
-| --------------- | --------------- | --------------------------------------- |
-| Victoria Salomon | PaulinaS123     | Black-box testing and defect management |
-| Ingrid Arenas | Ilikemyhome | Project Owner; Static testing and white-box testing |
-
+| Team Member      | GitHub Username | Primary Responsibility                              |
+| ---------------- | --------------- | --------------------------------------------------- |
+| Victoria Salomon | PaulinaS123     | Black-box testing and defect management             |
+| Ingrid Arenas    | Ilikemyhome     | Project Owner; Static testing and white-box testing |
 
 ## 2. Individual Contributions
 
@@ -54,11 +53,26 @@
 
 ## 4. GitHub Contributions
 
+## 5. GitHub Contributions
+
 ### Victoria Salomon
 
 - **Branch:** `testing/black-box-defects`
-- **Commits:** Pending
-- **Pull Request:** Pending
+- **Pull Request:** [PR #14 — Black-box testing, defect corrections and QA documentation](https://github.com/Ilikemyhome/rxTrack/pull/14)
+
+| Commit ID | Description                                                           |
+| --------- | --------------------------------------------------------------------- |
+| `711451f` | Fix prescription search empty state and Remy session handling         |
+| `0bd5a12` | Add black-box testing and defect reports                              |
+| `14ea835` | Add test plan, AI testing log, test summary and partner contributions |
+| `da5338a` | Add black-box, confirmation and regression testing evidence           |
+| `0961e5f` | Finalize AI-assisted testing evaluation records                       |
+
+### Ingrid Arenas
+
+- **Branch:**
+- **Commits:**
+- **Pull Request:**
 
 ### Ingrid Arenas
 
