@@ -5,6 +5,8 @@
 **AI Tool:** ChatGPT  
 **Branch:** `testing/black-box-defects`
 
+The prompts documented below are structured refinements of the original AI-assisted testing interactions. The findings, corrections, and verification results reflect the work performed during the project.
+
 ## 1. AI-01 — Root Cause Analysis
 
 **Testing Activity:** Defect investigation and debugging  
@@ -23,7 +25,7 @@ Relevant source files:
 - `frontend-react/src/components/PatientDashboard.tsx`
 - `backend/api/views_ai.py`
 
-### Prompt
+### Refined Prompt
 
 > Act as a senior software test engineer performing root cause analysis on a functional defect in rxTrack.
 >
@@ -39,12 +41,14 @@ Relevant source files:
 
 ### Response Evaluation
 
-The findings established during the original AI-assisted investigation were:
+The AI-assisted investigation identified the following findings:
 
 - Login stores the patient ID in either localStorage or sessionStorage.
 - The chatbot retrieves the patient ID only from localStorage.
 - The backend patient lookup occurs outside the existing try block.
 - Missing or invalid patient identifiers can produce an unhandled exception.
+
+The initial hypothesis that Gemini configuration caused the failure was rejected after independent API testing.
 
 The recommended frontend correction was:
 
@@ -52,6 +56,8 @@ The recommended frontend correction was:
 const patientId =
   localStorage.getItem("patientId") || sessionStorage.getItem("patientId");
 ```
+
+This correction makes patient ID retrieval consistent with the existing dashboard implementation without introducing unrelated changes.
 
 ### Verification
 
@@ -64,15 +70,15 @@ The source-code findings were manually reviewed. The correction was implemented 
 | RT-01 — Remember me checked    | PASS   |
 | RT-05 — Empty chatbot message  | PASS   |
 
-### Decision
+### Decision and Outcome
 
 **Accepted with limitations.**
 
-The frontend recommendation was implemented and verified. Backend input validation, exception handling, and patient authorization recommendations remain outstanding.
+AI assistance helped eliminate an incorrect hypothesis, identify the underlying cause, and implement a targeted frontend correction.
+
+The correction was verified through application execution. Backend input validation, exception handling, and patient authorization recommendations remain outstanding.
 
 **Evidence:** [DEF-002](DEFECT_REPORTS.md)
-
-**Refined prompt execution:** Pending final execution and response review.
 
 ---
 
@@ -88,7 +94,7 @@ The prescription search feature returned an empty interface when no prescription
 
 The source code was reviewed to identify the cause and evaluate the proposed correction without relying exclusively on application execution.
 
-### Prompt
+### Refined Prompt
 
 > Perform a manual static code review of the attached PatientDashboard.tsx file for rxTrack without executing the application.
 >
@@ -102,19 +108,23 @@ The source code was reviewed to identify the cause and evaluate the proposed cor
 
 ### Response Evaluation
 
-The original AI-assisted source-code review identified the following findings:
+The AI-assisted review and subsequent source-code investigation identified the following findings:
 
-| Finding                                   | Source Location                                 | Evaluation                         |
-| ----------------------------------------- | ----------------------------------------------- | ---------------------------------- |
-| Missing empty-state rendering             | Prescription filtering                          | Verified through BB-09             |
-| Inconsistent patient ID retrieval         | handleSend                                      | Verified through BB-13A and BB-13B |
-| Missing closing JSX elements              | Prescriptions section during initial correction | Verified and corrected             |
-| Missing explicit HTTP response validation | handleSend                                      | Requires further improvement       |
-| Potential patient authorization weakness  | Chatbot request construction                    | Requires backend verification      |
+| Finding                                   | Source Location                                 | Evaluation                                                    |
+| ----------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------- |
+| Missing empty-state rendering             | Prescription filtering                          | Verified through BB-09 against a proposed usability criterion |
+| Inconsistent patient ID retrieval         | handleSend                                      | Verified through BB-13A and BB-13B                            |
+| Missing closing JSX elements              | Prescriptions section during initial correction | Verified and corrected                                        |
+| Missing explicit HTTP response validation | handleSend                                      | Requires further improvement                                  |
+| Potential patient authorization weakness  | Chatbot request construction                    | Requires backend verification                                 |
 
 The recommended prescription search correction introduced conditional rendering based on the number of matching prescriptions.
 
 The existing filtering logic was preserved. An informative message and `role="status"` were added.
+
+During implementation, AI-assisted review also identified missing closing JSX elements introduced during the initial correction. These elements were restored before confirmation testing.
+
+Automatic formatting changes were not classified as functional defects.
 
 ### Verification
 
@@ -127,17 +137,15 @@ The proposed correction was reviewed against the original implementation using G
 | RT-03 — Search by prescription number         | PASS   |
 | RT-04 — Clear search                          | PASS   |
 
-### Decision
+### Decision and Outcome
 
 **Accepted with limitations.**
 
-The prescription search correction was implemented and verified. Additional backend security and error-handling findings require separate investigation.
+The relevant recommendations were implemented and verified through manual source-code inspection, Git diff review, confirmation testing, and regression testing.
 
-Automatic formatting changes were not classified as functional defects.
+Additional error-handling and potential authorization concerns were documented for future investigation rather than introducing unrelated changes.
 
 **Evidence:** [DEF-001](DEFECT_REPORTS.md)
-
-**Refined prompt execution:** Pending final execution and response review.
 
 ---
 
@@ -155,7 +163,7 @@ Two frontend corrections were implemented in `PatientDashboard.tsx`:
 
 A focused regression suite was needed to evaluate potentially affected functionality.
 
-### Prompt
+### Refined Prompt
 
 > Act as a quality assurance engineer preparing a risk-based regression test suite for rxTrack following two defect corrections.
 >
@@ -173,7 +181,7 @@ A focused regression suite was needed to evaluate potentially affected functiona
 
 ### Response Evaluation
 
-The original AI-assisted testing process identified the following affected workflows:
+The AI-assisted testing process identified the following affected workflows:
 
 - Prescription filtering and empty-state rendering.
 - Chatbot patient context retrieval.
@@ -181,7 +189,9 @@ The original AI-assisted testing process identified the following affected workf
 - Authentication and protected navigation.
 - Empty-message validation.
 
-Two confirmation tests and six regression tests were selected to evaluate these areas.
+Two confirmation tests were selected to verify the targeted defect corrections.
+
+Six regression tests were selected to evaluate previously working functionality that could potentially be affected by the changes.
 
 ### Verification
 
@@ -198,30 +208,34 @@ Two confirmation tests and six regression tests were selected to evaluate these 
 
 All eight tests were manually executed. Results were recorded based on observed application behavior and tester confirmation.
 
-### Decision
+### Decision and Outcome
 
 **Accepted.**
 
-The selected tests evaluated the targeted corrections and their impact on existing functionality.
+The recommended testing approach was implemented successfully. The selected tests evaluated both targeted corrections and their impact on existing functionality.
 
-No regressions were reported within the tested scope. Comprehensive backend security testing remains outside this completed regression suite.
+No regressions were reported within the tested scope. Comprehensive backend security testing remains outside the completed regression suite.
 
 **Evidence:** [BLACK_BOX_TESTING.md](BLACK_BOX_TESTING.md)
-
-**Refined prompt execution:** Pending final execution and response review.
 
 ---
 
 ## 4. AI Usage Summary
 
-| Activity | Purpose                   | Decision                  | Verification Method                                              |
-| -------- | ------------------------- | ------------------------- | ---------------------------------------------------------------- |
-| AI-01    | Root cause analysis       | Accepted with limitations | Source-code inspection, terminal diagnostics, and manual testing |
-| AI-02    | Static code review        | Accepted with limitations | Manual review, Git diff, and confirmation testing                |
-| AI-03    | Regression test selection | Accepted                  | Manual test execution and screenshot evidence                    |
+| Activity                          | Decision                  | Verification Method                                                          |
+| --------------------------------- | ------------------------- | ---------------------------------------------------------------------------- |
+| AI-01 — Root cause analysis       | Accepted with limitations | API diagnostics, terminal logs, source-code inspection, confirmation testing |
+| AI-02 — Static code review        | Accepted with limitations | Manual inspection, Git diff, confirmation and regression testing             |
+| AI-03 — Regression test selection | Accepted                  | Manual test execution and screenshot evidence                                |
 
-AI was used to support defect investigation, source-code review, and test design. Recommendations were evaluated rather than automatically accepted.
+AI assistance supported defect investigation, source-code review, and risk-based test selection throughout the testing process.
 
-Testing results were established through application execution, source-code inspection, terminal output, and screenshot evidence.
+Recommendations were independently evaluated using source-code inspection, application execution, terminal output, and testing evidence.
 
-API keys, passwords, authentication tokens, and sensitive patient information are excluded from AI inputs and public documentation.
+The initial Gemini configuration hypothesis was rejected after verification. Relevant frontend recommendations were accepted and implemented, while additional technical concerns were documented for future investigation.
+
+The documented professional prompts are refined representations of the original AI interactions and were not separately executed verbatim. The original conversation contains the actual interaction history.
+
+AI-generated recommendations were not treated as verified findings without supporting evidence.
+
+API keys, passwords, authentication tokens, and sensitive patient information are excluded from this public documentation.
