@@ -6,6 +6,7 @@
 - **Command Used:** `coverage run manage.py`
 - **Coverage Report Date:** November 2026
 - **Coverage Report Location:** `backend/coverage_report.txt`
+- **Coverage Report Screenshot:** `backend/reports/screenshots/CoverageReport.png`
 
 ---
 

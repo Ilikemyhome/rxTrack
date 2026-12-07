@@ -47,4 +47,5 @@ flake8 .
 Flake8 completed with no reported errors.
 
 ### Evidence
-
+![Before Fixing](screenshots/before-flake8.png)
+![After fixing/formating based on flake8 recomendations](screenshots/after-flake8.png)
