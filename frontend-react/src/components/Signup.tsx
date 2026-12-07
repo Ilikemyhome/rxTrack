@@ -78,7 +78,6 @@ export default function Signup() {
         );
         navigate(`/dashboard/`);
       } else {
-      setError("Please complete all required fields.");
       console.error(data.error);
       }
     }

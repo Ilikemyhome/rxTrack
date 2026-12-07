@@ -124,10 +124,14 @@ body {
 }
 
 .prescription-card:hover {
+<<<<<<< Updated upstream
   transition:
   transform 0.2s ease,
   box-shadow 0.2s ease;
   box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+=======
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+>>>>>>> Stashed changes
 }
 
 .prescription-card-header {
@@ -350,7 +354,7 @@ body {
 }
 
 .settings-modal {
-    background: white;
+    background: rgb(253, 253, 253);
     border-radius: 16px;
     padding: 24px;
 
