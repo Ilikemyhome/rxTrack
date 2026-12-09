@@ -44,7 +44,7 @@ Flake8
 ### Command
 
 ```bash
-flake8 .
+flake8 core/views.py
 ```
 
 ### Initial Findings
