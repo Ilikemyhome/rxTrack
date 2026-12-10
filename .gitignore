@@ -32,7 +32,7 @@ static/
 # VS Code
 .vscode/
 
-# Node / React 
+# Node / React (if you have frontend)
 node_modules/
 dist/
 build/
@@ -56,5 +56,4 @@ __pycache__/
 # IDEs
 .idea/
 
-.coverage
 frontend/
