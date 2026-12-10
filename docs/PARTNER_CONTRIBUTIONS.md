@@ -28,7 +28,16 @@
 
 ### Ingrid Arenas
 
--
+- Configured and maintained the rxTrack test environment and repository.
+- Performed manual static testing of api/views.py.
+- Conducted automated static analysis using Flake8 and corrected identified code quality issues.
+- Created and executed automated white-box tests for authentication, signup validation, patient matching, and AI prescription explanation functionality.
+- Implemented statement and branch testing using Django's testing framework.
+- Generated and analyzed code coverage reports using coverage.py.
+- Verified application behavior through automated test execution and coverage analysis.
+- Documented static testing findings, white-box testing results, and coverage report results.
+- Assisted with project coordination, testing review, and presentation preparation.
+- Prepared white-box testing and static testing presentation materials.
 
 ## 3. Deliverables
 
@@ -47,10 +56,15 @@
 
 ### Ingrid Arenas
 
-| Deliverable | Location |
-| ----------- | -------- |
-|             |          |
-
+|  Deliverable	  |    Location    |
+| --------------- | -------------- |  
+| Static Testing Report | docs/STATIC_TESTING_REPORT.md | 
+| White-Box Testing Report	| docs/WHITE_BOX_TESTING.md | 
+| Coverage Report	| docs/COVERAGE_REPORT.md | 
+| Automated Test Suite	| backend/core/tests.py | 
+| Coverage Evidence	| evidence/screenshots/CoverageReport.png | 
+| Static Testing Evidence	| evidence/screenshots/ | 
+| Presentation Slides	 | presentation/ | 
 ## 4. GitHub Contributions
 
 ## 5. GitHub Contributions
@@ -70,15 +84,19 @@
 
 ### Ingrid Arenas
 
-- **Branch:**
-- **Commits:**
-- **Pull Request:**
+Commits:
 
-### Ingrid Arenas
+- Added automated authentication tests
+- Added signup and patient matching tests
+- Added AI explanation endpoint tests
+- Added static testing documentation
+- Added white-box testing documentation
+- Generated and documented coverage results
+- Corrected Flake8 findings and formatting issues
 
-- **Branch:**
-- **Commits:**
-- **Pull Request:**
+Pull Request:
+
+PR # 4bee27b - Static testing, white-box testing, and coverage documentation
 
 ## 5. Presentation Responsibilities
 
@@ -94,4 +112,10 @@
 
 ### Ingrid Arenas
 
--
+- Application overview and project introduction.
+- Static testing process and findings.
+- White-box testing methodology.
+- Statement and branch testing results.
+- Coverage report analysis.
+- Technical quality assessment.
+- Final conclusions and project outcomes.
