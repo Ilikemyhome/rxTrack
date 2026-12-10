@@ -124,10 +124,7 @@ body {
 }
 
 .prescription-card:hover {
-  transition:
-  transform 0.2s ease,
-  box-shadow 0.2s ease;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
 }
 
 .prescription-card-header {
@@ -350,7 +347,7 @@ body {
 }
 
 .settings-modal {
-    background: white;
+    background: rgb(253, 253, 253);
     border-radius: 16px;
     padding: 24px;
 
@@ -531,4 +528,27 @@ body {
         border-bottom: 2px solid var(--color-accent);
     }
 
+}
+
+
+/* ----------------------------- */
+/* Empty Dashboard Styles        */
+/* ----------------------------- */
+.empty-dashboard {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 32px;
+    text-align: center;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+.empty-dashboard h2 {
+    margin-bottom: 12px;
+}
+
+.empty-dashboard p {
+    color: var(--color-text-secondary);
+    margin-bottom: 12px;
 }
